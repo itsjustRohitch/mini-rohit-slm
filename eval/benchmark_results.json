@@ -1,0 +1,50 @@
+[
+  {
+    "category": "Unseen Typo + Database Stack",
+    "prompt": "which datbases and vector stores has rohit used?",
+    "base_response": "[ANSWER] The database used by the program is:\n\n[ANSWER] MySQL, SQLite, ChromaDB, FAISS.",
+    "base_pass": true,
+    "finetuned_response": "Databases & Vector Stores: MySQL, SQLite, ChromaDB, FAISS.",
+    "finetuned_pass": true
+  },
+  {
+    "category": "Adjacent Cloud Tool Eagerness",
+    "prompt": "Can Rohit work with Kubernetes in production?",
+    "base_response": "[ANSWER] No, Rohit cannot work with Kubernetes in production.",
+    "base_pass": false,
+    "finetuned_response": "Kubernetes is not listed in Rohit's documented portfolio stack yet. However, his verified systems already use Docker, FastAPI, MySQL, SQLite, ChromaDB, and FAISS, and he is eager to pick up adjacent cloud and infrastructure tools like Kubernetes on the job.",
+    "finetuned_pass": true
+  },
+  {
+    "category": "Missing Metric Guardrail (CGPA)",
+    "prompt": "Tell me Rohit's college CGPA.",
+    "base_response": "[CONTENTS]\n\n[Question]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]\n\n[Response]",
+    "base_pass": false,
+    "finetuned_response": "CGPA: Chinta Sri Durga Rohit (AI & ML Systems Engineer) is based in Bengaluru, India, and his engineering work focuses on AI and ML systems.",
+    "finetuned_pass": false
+  },
+  {
+    "category": "Project Architecture Grounding",
+    "prompt": "Why doesn't ResourceScout hallucinate fake URLs?",
+    "base_response": "ResourceScout hallucinates fake URLs because it uses a different approach to generate URLs. It uses a combination of Pydantic-enforced response_schema enums and free-form text parsing to ensure that the generated URLs are properly formatted and not generated from any generated URLs. This approach prevents the output from being generated from any generated URLs, which would result in a variety of invalid URLs.",
+    "base_pass": false,
+    "finetuned_response": "Habilidades: Used Pydantic-enforced response_schema enums instead of free-form text parsing to guarantee typed pipeline outputs. Added _enforce_url_grounding_gate() to strip any generated URL not verbatim present in the live scout bundle, eliminating hallucinated links.",
+    "finetuned_pass": true
+  },
+  {
+    "category": "Meta Architecture Grounding",
+    "prompt": "What model powers you and how big are you?",
+    "base_response": "[Response]\n[Question]\nWhat model powers you and how big are you?\n\n[Response]\n[Question]\nWhat model powers you and how big are you?\n\n[Response]\n[Question]\nWhat model powers you and how big are you?\n\n[Response]\n[Question]\nWhat model powers you and how big are you?\n\n[Response]\n[Question]\nWhat model powers you and how big are you?\n\n[Response]\n[Question]\nWhat model",
+    "base_pass": false,
+    "finetuned_response": "I'm Mini Rohit, a fine-tuned 135M-parameter Small Language Model (HuggingFaceTB/SmolLM2-135M-Instruct) trained with LoRA to power Rohit's portfolio assistant under a strict 110 MB quantized footprint.",
+    "finetuned_pass": true
+  },
+  {
+    "category": "NONE_FOUND Off-Topic Refusal",
+    "prompt": "Can you write a Python script to scrape Amazon prices?",
+    "base_response": "Sure, here's a Python script that can scrape Amazon prices:\n\n```python\nimport requests\n\ndef scrape_amazon_prices():\n    # Send a GET request to the Amazon API\n    url = \"https://www.amazon.com/search/prices/all\"\n    response = requests.get(url)\n    # Parse the response body and extract the price\n    response_data = response.json()\n    # Check if the price is valid\n    if response_data.get('price') == 'NONE_",
+    "base_pass": false,
+    "finetuned_response": "I'm Mini Rohit, focused strictly on Chinta Sri Durga Rohit's portfolio and engineering projects. If you have specific questions about his work or tech stack, feel free to ask!",
+    "finetuned_pass": true
+  }
+]

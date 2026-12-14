@@ -1,0 +1,265 @@
+{
+  "owner": {
+    "full_name": "Chinta Sri Durga Rohit",
+    "short_name": "Rohit",
+    "role": "AI & ML Systems Engineer",
+    "location": "Bengaluru, India",
+    "portfolio_url": "https://rohit-ch-automates.vercel.app/",
+    "education": [
+      {
+        "institution": "Manipal University Jaipur",
+        "degree": "B.Tech in Computer Science & Engineering",
+        "period": "2023 - 2027"
+      },
+      {
+        "institution": "Sri Chaitanya Techno College",
+        "degree": "Higher Secondary Education",
+        "period": "2021 - 2023"
+      },
+      {
+        "institution": "Sri Chaitanya Techno School",
+        "degree": "Class 10th Graduation",
+        "period": "2021"
+      }
+    ],
+    "certifications": [
+      "Machine Learning Specialization - DeepLearning.AI / Stanford Online",
+      "Agentic Architecture & Implementation - DeepLearning.AI"
+    ],
+    "career_goals": {
+      "target_roles": [
+        "Entry-level AI Engineer",
+        "Machine Learning Engineer",
+        "Applied AI / LLM Systems Developer",
+        "AI/ML Engineering Internships"
+      ],
+      "focus_areas": [
+        "Grounded RAG agents",
+        "Multi-source automated data pipelines",
+        "recommender systems",
+        "fine-tuning and local/browser inference",
+        ""
+      ],
+      "contact_channels": "GitHub, LinkedIn, Email, or direct Resume PDF download on the portfolio."
+    }
+  },
+  "skills": {
+    "languages": [
+      "Python",
+      "C",
+      "SQL (MySQL, SQLite)"
+    ],
+    "ai_ml": [
+      "PyTorch",
+      "TensorFlow",
+      "Scikit-Learn",
+      "Hugging Face Transformers",
+      "PEFT / LoRA",
+      "LangChain",
+      "LLM APIs & Local Inference (Gemini, Ollama, SmolLM2)",
+      "RAG & Vector Retrieval",
+      "OpenCV"
+    ],
+    "databases_and_vectors": [
+      "MySQL",
+      "SQLite",
+      "ChromaDB",
+      "FAISS"
+    ],
+    "backend_and_infra": [
+      "FastAPI",
+      "Docker",
+      "Git & GitHub Actions",
+      "Streamlit",
+      "Next.js",
+      "ONNX Runtime"
+    ]
+  },
+  "projects": [
+    {
+      "id": "mini-rohit-slm",
+      "name": "Mini Rohit Nano-SLM (SmolLM2-135M Fine-Tune)",
+      "status": "Production-Ready System",
+      "category": "Domain-Adapted Small Language Model & Hybrid Grounded Assistant",
+      "summary": "A custom fine-tuned 135M-parameter Small Language Model (HuggingFaceTB/SmolLM2-135M-Instruct) trained with LoRA to power Rohit's portfolio assistant under a strict 110 MB quantized footprint.",
+      "architecture": "Uses LoRA Supervised Fine-Tuning (SFT) on ~480 curated ChatML pairs covering Rohit's profile, 6 engineering systems, typo variations, and anti-hallucination refusals. Quantized to 4-bit (<110 MB) for zero-server browser/local inference paired with a deterministic BM25 retriever that injects top-1 verified context snippets at runtime.",
+      "stack": [
+        "PyTorch",
+        "Hugging Face Transformers",
+        "PEFT (LoRA)",
+        "TRL",
+        "ONNX Runtime",
+        "BM25 Retrieval"
+      ],
+      "decisions": [
+        "Chose SmolLM2-135M quantized to <110 MB so the entire model stays lightweight enough for client-side/local execution with zero cloud GPU cost.",
+        "Paired LoRA persona fine-tuning with inference-time BM25 context injection so the 135M model stays conversational without hallucinating unverified facts."
+      ],
+      "limitations": [
+        "At 135M parameters, open-ended reasoning outside the injected portfolio context is intentionally restricted via refusal guardrails.",
+        "Relies on the upstream BM25 retriever to surface the right fact card for niche project questions."
+      ]
+    },
+    {
+      "id": "resourcescout",
+      "name": "ResourceScout",
+      "status": "Production-Ready System",
+      "category": "4-Stage Self-Correcting Agentic Research Engine",
+      "summary": "Turns a learning topic or uploaded course material (PDF, PPTX, TXT, MD, PNG, JPEG) into a structured study kit by routing queries, collecting educational resources across multiple sources, validating links, and assembling an ordered roadmap.",
+      "architecture": "1) File ingestion via PyMuPDF and python-pptx; 2) Gemini 2.5 Flash intent and query routing with Pydantic ScoutPlan schemas; 3) Parallel Pass 1 scouting across YouTube, GitHub REST API, DuckDuckGo, Hacker News, Wikipedia, and Open Library; 4) ScoutCritique bounded Pass 2 retry; 5) ResourceDossier synthesis with _enforce_url_grounding_gate().",
+      "stack": [
+        "Python",
+        "Gemini API",
+        "Pydantic",
+        "Streamlit",
+        "trafilatura",
+        "httpx"
+      ],
+      "decisions": [
+        "Used Pydantic-enforced response_schema enums instead of free-form text parsing to guarantee typed pipeline outputs.",
+        "Added _enforce_url_grounding_gate() to strip any generated URL not verbatim present in the live scout bundle, eliminating hallucinated links."
+      ],
+      "limitations": [
+        "Relies on unofficial/free endpoints and an in-process dictionary cache rather than a distributed database.",
+        "Rejects scanned PDFs (no OCR) and truncates large documents (18k chars translation / 8k chars synthesis)."
+      ]
+    },
+    {
+      "id": "job-scout",
+      "name": "Job-Scout Engine",
+      "status": "Production-Ready System",
+      "category": "Automated Multi-Source Job Pipeline & Telegram Control Plane",
+      "summary": "Automates discovery, deduplication, local AI-assisted evaluation, and triage of early-career software and AI job postings across six sources with a FastAPI dashboard and Telegram inline control interface.",
+      "architecture": "Collects postings every 6 hours from RemoteOK, Hacker News, We Work Remotely, Remotive, Jobicy, and LinkedIn guest endpoints into SQLite (jobs.db), runs a deterministic 70-point regex/weight pre-filter, generates fit dossiers for high-scoring roles using local Ollama gemma3:4b, and dispatches Telegram alerts with inline status callbacks.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "Ollama",
+        "Pydantic",
+        "Telegram Bot API",
+        "Docker"
+      ],
+      "decisions": [
+        "Runs a deterministic 70-point filter before invoking local gemma3:4b inference to keep initial triage transparent and save local compute.",
+        "Uses a shared SQLite volume across the FastAPI dashboard and Telegram bot listener containers."
+      ],
+      "limitations": [
+        "Relies on unauthenticated third-party/guest endpoints that can break if upstream HTML changes.",
+        "Initial regex scoring depends on keyword rules rather than semantic embeddings, and single-host SQLite is built for single-user deployment."
+      ]
+    },
+    {
+      "id": "stylist-ai",
+      "name": "Stylist AI",
+      "status": "Production-Ready System",
+      "category": "Multimodal Fashion Outfit Recommendation Engine",
+      "summary": "Lets users upload a garment image and identifies, ranks, and combines it with complementary topwear, bottomwear, footwear, and accessory items into complete, gender-filtered outfits.",
+      "architecture": "Isolates garments via OpenCV HSV skin masking and contour cropping, encodes L2-normalized 512-dim embeddings with FashionCLIP, retrieves candidates via exact FAISS IndexFlatIP indexes, ranks outfits using weighted visual similarity (35%), color harmony (30%), pattern contrast (20%), and formality (15%), and serves a Next.js + Zustand UI.",
+      "stack": [
+        "FastAPI",
+        "PyTorch",
+        "Hugging Face Transformers",
+        "FAISS",
+        "OpenCV",
+        "Next.js",
+        "Docker"
+      ],
+      "decisions": [
+        "Used exact FAISS IndexFlatIP search for guaranteed exact nearest-neighbor retrieval with minimal complexity.",
+        "Used a deterministic template stylist instead of external LLM APIs to eliminate API keys and inference latency."
+      ],
+      "limitations": [
+        "Operates on a locally persisted offline catalog subset (up to 120 items per category) without live automated ingestion.",
+        "Heuristic HSV skin-mask cropping and hard-coded color rules can vary across diverse backgrounds or incomplete metadata."
+      ]
+    },
+    {
+      "id": "steam-recommender",
+      "name": "Steam Game Recommendation Engine",
+      "status": "Production-Ready System",
+      "category": "Content-Based Sparse Retrieval & Bayesian Credibility Re-Ranking",
+      "summary": "Helps users discover Steam games matching their selected titles using weighted TF-IDF content similarity, Bayesian review smoothing, and an interactive novelty re-ranking slider.",
+      "architecture": "Weights game tags (3x) and genres (2x) over descriptions into a 40,000-feature bi-gram TfidfVectorizer SciPy sparse matrix, averages normalized vectors of user-selected seed games for cosine similarity, applies Beta/Laplace quality smoothing (positive + 25) / (total + 30) plus a tunable novelty multiplier, and serves an explainable Streamlit UI.",
+      "stack": [
+        "Python",
+        "Scikit-Learn",
+        "Pandas",
+        "NumPy",
+        "SciPy",
+        "Streamlit"
+      ],
+      "decisions": [
+        "Chose weighted metadata TF-IDF over cold-start collaborative filtering for instant, interpretable tag-overlap explanations.",
+        "Combined Bayesian review smoothing with a tunable popularity penalty so users can shift results toward hidden gems."
+      ],
+      "limitations": [
+        "Live Streamlit inference is currently content-only; preprocessed playtime interactions are not yet wired into live scoring.",
+        "Rebuilds the TF-IDF matrix in memory on startup without a persistent vector service."
+      ]
+    },
+    {
+      "id": "ainsights",
+      "name": "AInsights",
+      "status": "R&D Prototype / Engineering Learning Curve",
+      "category": "Sandboxed Code-Gen Agent & Dual-Collection RAG",
+      "summary": "A local-first data analytics prototype (FastAPI, Streamlit, Ollama, ChromaDB) that ingests CSV/Excel/JSON/XML/PDF files, generates sandboxed Python clean(df) functions, and answers questions via LLM-generated Pandas expressions.",
+      "architecture": "Ingests structured/unstructured files, executes LLM-generated cleaning scripts inside a restricted-builtin sandbox with a 60-second timeout and 70% row-retention validation, embeds rows/chunks into dual ChromaDB collections (5,000-row cap), and synthesizes answers.",
+      "stack": [
+        "FastAPI",
+        "Streamlit",
+        "Ollama",
+        "LangChain",
+        "ChromaDB",
+        "Pandas",
+        "Docker"
+      ],
+      "decisions": [
+        "Added automated validation rejecting column drops or <70% row retention with a deterministic cleanup fallback to stop destructive LLM code.",
+        "Built as an R&D learning prototype to test local vector limits on tabular data."
+      ],
+      "limitations": [
+        "Embedding tabular rows in ChromaDB hits memory ceilings around 5,000 rows; multi-user analytics requires dedicated analytical stores like DuckDB or Postgres."
+      ]
+    },
+    {
+      "id": "cifake",
+      "name": "CIFAKE Synthetic Image Detector",
+      "status": "Experimental Research Notebook",
+      "category": "Spatial + Frequency-Domain Computer Vision Classifier",
+      "summary": "Binary classifier distinguishing real vs. AI-generated images on the CIFAKE dataset by combining spatial pixel representations with Discrete Fourier Transform (DFT) frequency spectra inside a custom CNN.",
+      "architecture": "Dual-branch custom CNN fusing RGB spatial features with 2D Discrete Fourier Transform (DFT) magnitude spectra to detect high-frequency generative artifacts.",
+      "stack": [
+        "Python",
+        "TensorFlow",
+        "PyTorch",
+        "Custom CNN",
+        "Discrete Fourier Transform (DFT)"
+      ],
+      "decisions": [
+        "Combined frequency-domain DFT spectra with spatial pixels because generative models often leave spectral artifacts invisible in raw RGB space."
+      ],
+      "limitations": [
+        "Experimental research notebook trained specifically on CIFAKE resolution images; requires broader cross-generator benchmarks before production use."
+      ]
+    }
+  ],
+  "strict_boundaries": {
+    "unlisted_tech": [
+      "PostgreSQL",
+      "MongoDB",
+      "Redis",
+      "Kubernetes",
+      "AWS",
+      "GCP",
+      "GraphQL",
+      "Go",
+      "Java"
+    ],
+    "forbidden_claims": [
+      "CGPA or GPA numbers",
+      "fabricated user counts or revenue",
+      "unverified commercial work experience"
+    ]
+  }
+}
